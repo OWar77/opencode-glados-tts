@@ -58,6 +58,8 @@ Phrases are queued to a maximum of 3, spoken one every 1400 ms, and any excess i
 
 Note: the TTS model only speaks; a real song requires the MP3.
 
+https://5564899-jonathan-coulton-feat-ellen-mclain-glados.mp3.pm/
+
 ## Installation for other users
 
 Distribution is **GitHub-only**; this plugin is not published on npm.
