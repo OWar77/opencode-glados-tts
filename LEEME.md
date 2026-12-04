@@ -14,7 +14,7 @@ Plugin global (TUI) que narra **lo que ocurre entre la pregunta y la respuesta**
 
 ## Uso
 
-[Ver demostración en YouTube](https://youtu.be/uGPiSu2RHT8?si=_aVEWBLmIDsZm6t8)
+[![Demostración de GLaDOS TTS en YouTube](https://img.youtube.com/vi/uGPiSu2RHT8/hqdefault.jpg)](https://youtu.be/uGPiSu2RHT8?si=_aVEWBLmIDsZm6t8)
 
 En cualquier sesión de OpenCode:
 
