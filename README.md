@@ -14,7 +14,11 @@ Global TUI plugin that narrates **what happens between the question and the answ
 
 ## Usage
 
-[![GLaDOS TTS demo on YouTube](https://img.youtube.com/vi/uGPiSu2RHT8/hqdefault.jpg)](https://youtu.be/uGPiSu2RHT8?si=_aVEWBLmIDsZm6t8)
+<p align="center">
+  <a href="https://youtu.be/uGPiSu2RHT8?si=_aVEWBLmIDsZm6t8" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.youtube.com/vi/uGPiSu2RHT8/hqdefault.jpg" alt="GLaDOS TTS demo on YouTube" width="480">
+  </a>
+</p>
 
 In any OpenCode session:
 
