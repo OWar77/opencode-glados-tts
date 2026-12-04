@@ -14,6 +14,8 @@ Global TUI plugin that narrates **what happens between the question and the answ
 
 ## Usage
 
+[Watch the demo on YouTube](https://youtu.be/uGPiSu2RHT8?si=_aVEWBLmIDsZm6t8)
+
 In any OpenCode session:
 
 - `/glados` — toggles voice mode. When enabled, a test line is played.
