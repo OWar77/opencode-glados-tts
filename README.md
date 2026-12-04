@@ -54,35 +54,7 @@ Nota: el modelo TTS solo habla; para una canción real necesitas el MP3.
 
 ## Instalación para otras personas
 
-Hay dos formas de distribuirlo:
-
-### 1. Paquete npm (recomendado)
-
-El autor del plugin hace:
-
-```sh
-npm login
-npm publish
-```
-
-Quien lo quiere instalar hace:
-
-```sh
-opencode plugin add opencode-glados-tts@latest
-```
-
-También se puede añadir a `~/.config/opencode/opencode.jsonc`:
-
-```jsonc
-{
-  "$schema": "https://opencode.ai/config.json",
-  "plugins": ["opencode-glados-tts@latest"]
-}
-```
-
-Después, `/reload` en OpenCode. El nombre `opencode-glados-tts` está disponible en npm al momento de escribir esto.
-
-### 2. Desde GitHub (sin npm)
+La distribución es **solo por GitHub**; este plugin no se publica en npm.
 
 El repositorio es https://github.com/OWar77/opencode-glados-tts. Se puede instalar directamente:
 
@@ -103,6 +75,10 @@ Para fijar una versión concreta, usa una etiqueta o un commit:
 ```sh
 opencode plugin add github:OWar77/opencode-glados-tts#v0.1.0
 ```
+
+Después, `/reload` en OpenCode (o una sesión nueva) para cargar el `tui.ts`.
+
+El `package.json` se conserva porque OpenCode lee desde ahí los puntos de entrada (`"."` y `"./tui"`); no es necesario publicarlo en npm. Además tiene `"private": true` para evitar publicaciones accidentales.
 
 **No incluyas el MP3 de la banda sonora de Portal en una distribución pública:** tiene copyright. El plugin funciona igual sin él y usa el himno original en `tui.ts`.
 

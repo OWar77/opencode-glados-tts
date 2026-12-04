@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Sarcastic GLaDOS-style TTS narration plugin for OpenCode V2",
   "type": "module",
+  "private": true,
   "license": "AGPL-3.0-only",
   "repository": {
     "type": "git",
