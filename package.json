@@ -26,7 +26,8 @@
   "files": [
     "index.ts",
     "tui.ts",
-    "README.md"
+    "README.md",
+    "LEEME.md"
   ],
   "dependencies": {
     "@opencode/plugin": "latest"

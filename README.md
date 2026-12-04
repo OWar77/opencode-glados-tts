@@ -1,116 +1,117 @@
-# GLaDOS TTS para OpenCode
+# GLaDOS TTS for OpenCode
 
-> Plugin for OpenCode. Let GLaDOS take over your console and fill you with optimism using her voice.
+> Plugin for OpenCode. Allows GLaDOS to take over the console and fill the user with optimism using her voice.
 
-Repositorio: https://github.com/OWar77/opencode-glados-tts
+Spanish version: `LEEME.md`.
 
-Plugin global (TUI) que narra **lo que ocurre entre tu pregunta y la respuesta** con la voz de GLaDOS. Ya no lee la respuesta final (podía ser demasiado larga).
+Repository: https://github.com/OWar77/opencode-glados-tts
 
-## Uso
+Global TUI plugin that narrates **what happens between the question and the answer** with GLaDOS's voice. It no longer reads the final answer (it could be too long).
 
-En cualquier sesión de OpenCode:
+## Usage
 
-- `/glados` — activa/desactiva el modo voz. Al activarlo se reproduce una línea de prueba.
-- `/glados-stop` — calla a GLaDOS, vacía la cola y detiene el canto (sin desactivar el modo).
-- `/glados-test` — reproduce una frase de prueba.
-- `/glados-roast` — suelta un sarcasmo aleatorio en inglés (reintenta si el motor está ocupado).
-- `/glados-sing` — interpreta un himno original estilo "Still Alive" verso a verso.
+In any OpenCode session:
 
-Mientras el modo esté activo, GLaDOS comenta los pasos, pensamientos y herramientas de la ejecución en curso. El estado se guarda entre reinicios.
+- `/glados` — toggles voice mode. When enabled, a test line is played.
+- `/glados-stop` — silences GLaDOS, clears the queue and stops the singing (without disabling the mode).
+- `/glados-test` — plays a test phrase.
+- `/glados-roast` — delivers a random sarcastic line in English (retries if the engine is busy).
+- `/glados-sing` — performs an original "Still Alive"-style anthem verse by verse.
 
-## Qué se narra
+While the mode is active, GLaDOS comments on the steps, thoughts and tools of the current execution. The state is preserved across restarts.
 
-Yendo a `~/.config/opencode/plugins/glados/tui.ts` puedes cambiar las frases del objeto `LINES`. La voz es `en-us`, así que las frases están en inglés para que suenen naturales.
+## What is narrated
 
-Eventos usados (OpenCode v2):
+The phrases in the `LINES` object can be edited in `~/.config/opencode/plugins/glados/tui.ts`. The voice is `en-us`, so the phrases are written in English to sound natural.
 
-| Evento | Narración |
+Events used (OpenCode v2):
+
+| Event | Narration |
 | --- | --- |
-| `session.execution.started` | Frase de inicio, reinicia contadores |
-| `session.reasoning.started` | `Thought 1: ...` (nolee el texto completo del razonamiento) |
+| `session.execution.started` | Start line, resets counters |
+| `session.reasoning.started` | `Thought 1: ...` (the full reasoning text is not read) |
 | `session.step.started` | `Step 1: ...` |
-| `session.tool.called` / `success` / `failed` | `Tool 2: ...` y resultado |
-| `session.skill.activated` / `session.shell.started` | Comentario breve |
-| `session.step.ended` | Frase de paso completado |
-| `session.execution.succeeded` / `failed` / `interrupted` / `session.idle` | Frase de cierre |
+| `session.tool.called` / `success` / `failed` | `Tool 2: ...` and result |
+| `session.skill.activated` / `session.shell.started` | Brief comment |
+| `session.step.ended` | Step-completed line |
+| `session.execution.succeeded` / `failed` / `interrupted` / `session.idle` | Closing line |
 
-`session.text.started` y `session.text.ended` **no** se usan: la respuesta final no se lee.
+`session.text.started` and `session.text.ended` are **not** used: the final answer is not read.
 
-Las frases se ponen en una cola de 3 como máximo, se hablan una cada 1400 ms y las que sobran se descartan. Solo se narra la sesión que tiene la ejecución en curso.
+Phrases are queued to a maximum of 3, spoken one every 1400 ms, and any excess is discarded. Only the session with the active execution is narrated.
 
 ## `/glados-sing`
 
-`/glados-sing` puede **reproducir un archivo de audio** o, si no hay ninguno, hacer una interpretación hablada:
+`/glados-sing` can **play an audio file** or, if none is available, give a spoken rendition:
 
-1. Si hay un audio en `~/.config/opencode/plugins/glados/` (por ejemplo `GLaDOS_-_Still_Alive_OST_Portal_1.mp3`), se reproduce automáticamente. Formatos: `.mp3`, `.wav`, `.m4a`, `.aac`, `.ogg`, `.flac`, `.wma`. Reproductor por SO: Windows → Media Foundation (PowerShell), macOS → `afplay`, Linux → `ffplay` / `mpv` / `vlc` / `paplay` (el primero disponible).
-2. Si no, usa `still-alive.txt` (un verso por línea; se ignoran vacías y líneas que empiecen por `#`, máx. 40) y encadena los versos con `wait:true` para dar ritmo. El himno por defecto es original: no reproduce la letra de "Still Alive", que tiene copyright.
+1. If an audio file exists in `~/.config/opencode/plugins/glados/` (for example `GLaDOS_-_Still_Alive_OST_Portal_1.mp3`), it is played automatically. Formats: `.mp3`, `.wav`, `.m4a`, `.aac`, `.ogg`, `.flac`, `.wma`. Player per OS: Windows → Media Foundation (PowerShell), macOS → `afplay`, Linux → `ffplay` / `mpv` / `vlc` / `paplay` (first available).
+2. Otherwise, `still-alive.txt` is used (one verse per line; blank lines and lines starting with `#` are ignored, max. 40) and the verses are chained with `wait:true` to give rhythm. The default anthem is original: it does not reproduce the copyrighted "Still Alive" lyrics.
 3. Variables:
-   - `GLADOS_SING_FILE` — ruta a un MP3 **o** a un TXT de letras (tiene prioridad).
-   - `GLADOS_SING_AUDIO` — ruta a un audio alternativo.
+   - `GLADOS_SING_FILE` — path to an MP3 **or** to a lyrics TXT (takes priority).
+   - `GLADOS_SING_AUDIO` — path to an alternative audio file.
 
-`/glados-stop` detiene tanto el audio como la interpretación hablada.
+`/glados-stop` stops both the audio and the spoken rendition.
 
-Nota: el modelo TTS solo habla; para una canción real necesitas el MP3.
+Note: the TTS model only speaks; a real song requires the MP3.
 
-## Instalación para otras personas
+## Installation for other users
 
-La distribución es **solo por GitHub**; este plugin no se publica en npm.
+Distribution is **GitHub-only**; this plugin is not published on npm.
 
-El repositorio es https://github.com/OWar77/opencode-glados-tts. Se puede instalar directamente:
+The repository is https://github.com/OWar77/opencode-glados-tts. It can be installed directly:
 
 ```sh
 opencode plugin add github:OWar77/opencode-glados-tts
 ```
 
-O clonar/extraer el contenido aquí:
+Alternatively, the contents can be cloned or extracted here:
 
 ```text
 ~/.config/opencode/plugins/glados/
 ```
 
-OpenCode la descubre automáticamente; no hay que tocar `opencode.jsonc` ni `cli.json`.
+OpenCode discovers it automatically; `opencode.jsonc` and `cli.json` do not need to be touched.
 
-Para fijar una versión concreta, usa una etiqueta o un commit:
+To pin a specific version, a tag or commit can be used:
 
 ```sh
 opencode plugin add github:OWar77/opencode-glados-tts#v0.1.0
 ```
 
-Después, `/reload` en OpenCode (o una sesión nueva) para cargar el `tui.ts`.
+Afterwards, `/reload` is run in OpenCode (or a new session is started) to load `tui.ts`.
 
-El `package.json` se conserva porque OpenCode lee desde ahí los puntos de entrada (`"."` y `"./tui"`); no es necesario publicarlo en npm. Además tiene `"private": true` para evitar publicaciones accidentales.
+The `package.json` is kept because OpenCode reads the entry points (`"."` and `"./tui"`) from it; publishing it on npm is not required. It also has `"private": true` to prevent accidental publications.
 
-**No incluyas el MP3 de la banda sonora de Portal en una distribución pública:** tiene copyright. El plugin funciona igual sin él y usa el himno original en `tui.ts`.
+**The Portal soundtrack MP3 is not included in public distributions:** it is copyrighted. The plugin works without it and uses the original anthem in `tui.ts`.
 
-## Requisitos y funcionamiento interno
+## Requirements and internals
 
-- Paquete Python: `glados-voice-mcp[cpu]` (voz basada en `nimaid/GLaDOS-TTS`), instalable en Windows, macOS y Linux.
-- Modelos: ~125 MB, descargados con `python -m glados_voice download-models` (en Windows quedan en `%LOCALAPPDATA%\glados-voice\models`).
-- Python: se usa `GLADOS_PYTHON`, o el ejecutable del PATH (`python` en Windows, `python3` en macOS/Linux). También vale la opción `python` del plugin.
-- Plugin: esta carpeta, descubierta automáticamente desde `~/.config/opencode/plugins/`.
-  No hace falta editar `opencode.jsonc` ni `cli.json`.
+- Python package: `glados-voice-mcp[cpu]` (voice based on `nimaid/GLaDOS-TTS`), installable on Windows, macOS and Linux.
+- Models: ~125 MB, downloaded with `python -m glados_voice download-models` (on Windows they are stored in `%LOCALAPPDATA%\glados-voice\models`).
+- Python: `GLADOS_PYTHON` is used, or the PATH executable (`python` on Windows, `python3` on macOS/Linux). The plugin's `python` option also works.
+- Plugin: this folder, discovered automatically from `~/.config/opencode/plugins/`. There is no need to edit `opencode.jsonc` or `cli.json`.
 
-Tras actualizar el plugin, ejecuta `/reload` en OpenCode (o inicia una sesión nueva) para que la TUI cargue el `tui.ts` modificado.
+After updating the plugin, `/reload` is run in OpenCode (or a new session is started) so the TUI loads the modified `tui.ts`.
 
-## Configuración opcional
+## Optional configuration
 
-Opciones del plugin (en la configuración del plugin, si se usa configuración con `options`):
+Plugin options (in the plugin configuration, when a configuration with `options` is used):
 
-- `announce` — `all` (por defecto), `steps` (pasos y pensamientos) o `tools` (solo herramientas).
-- `paceMs` — milisegundos entre frases (por defecto `1400`).
-- `queueMax` — frases máximas en cola (por defecto `3`).
+- `announce` — `all` (default), `steps` (steps and thoughts) or `tools` (tools only).
+- `paceMs` — milliseconds between phrases (default `1400`).
+- `queueMax` — maximum phrases in the queue (default `3`).
 
-Variables de entorno:
+Environment variables:
 
-- `GLADOS_PORT` — puerto del demonio (por defecto `18765`).
-- `GLADOS_PYTHON` — ruta al Python que tiene instalado `glados-voice-mcp`.
+- `GLADOS_PORT` — daemon port (default `18765`).
+- `GLADOS_PYTHON` — path to the Python that has `glados-voice-mcp` installed.
 
-El demonio se apaga solo tras 10 minutos de inactividad y se reinicia automáticamente.
+The daemon shuts down automatically after 10 minutes of inactivity and restarts automatically.
 
-## Notas
+## Notes
 
-- Los modelos de voz están entrenados en inglés; las frases se han escrito en inglés a propósito.
-- La voz imita a un personaje de Portal: uso personal y no comercial.
-- Para reinstalar los modelos: `python -m glados_voice download-models`.
-- Para verificar la voz manualmente: `python -m glados_voice say "Hello, test subject."`.
-- Licencia del plugin: **AGPL-3.0-only** (ver `LICENSE`). Los modelos de voz de terceros tienen su propia licencia, personal y no comercial.
+- The voice models are trained in English; the phrases are intentionally written in English.
+- The voice imitates a Portal character: personal and non-commercial use.
+- To reinstall the models: `python -m glados_voice download-models`.
+- To verify the voice manually: `python -m glados_voice say "Hello, test subject."`.
+- Plugin license: **AGPL-3.0-only** (see `LICENSE`). Third-party voice models have their own personal, non-commercial license.
