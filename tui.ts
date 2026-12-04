@@ -15,6 +15,8 @@ type GladosOptions = {
   paceMs?: number | string
   /** Maximo de frases en cola; las demas se descartan (por defecto 3). */
   queueMax?: number | string
+  /** Instalar paquete y modelos de voz automaticamente (por defecto true). */
+  autoInstall?: boolean | string
 }
 
 type SpeakResult = {
@@ -33,6 +35,26 @@ type EventLike = {
 }
 
 const SERVICE = "glados-voice"
+
+/** Consulta barata para saber si falta el paquete o los modelos de voz. */
+const REQUIREMENTS_CHECK = `
+import json
+try:
+    import glados_voice
+    from glados_voice.models import MODELS, models_dir
+    directory = models_dir()
+    missing = [name for name in MODELS if not (directory / name).is_file()]
+    print(json.dumps({"package": True, "models": not missing, "missing": missing}))
+except Exception as exc:
+    print(json.dumps({"package": False, "models": False, "missing": [], "error": str(exc)}))
+`
+
+type Requirements = {
+  package: boolean
+  models: boolean
+  missing: string[]
+  error?: string
+}
 
 /** Frases en ingles: el modelo de voz es en-us, asi suenan naturales. */
 const LINES = {
@@ -356,6 +378,9 @@ export default Plugin.define({
     const narrateTools = announce !== "steps"
     const paceMs = Math.max(300, Number(options.paceMs ?? 1400))
     const queueMax = Math.max(1, Number(options.queueMax ?? 3))
+    const autoInstall = !["0", "false", "no", "off"].includes(
+      String(options.autoInstall ?? process.env.GLADOS_AUTO_INSTALL ?? "true").toLowerCase(),
+    )
     const lyricsFile = process.env.GLADOS_SING_FILE ?? `${SING_DIR}/still-alive.txt`
     const audioFile = process.env.GLADOS_SING_AUDIO ?? `${SING_DIR}/still-alive.mp3`
 
@@ -363,6 +388,7 @@ export default Plugin.define({
     const active = () => state.active === true
 
     let starting: Promise<boolean> | undefined
+    let requirementsReady = false
     let lastError = ""
     let currentSessionID: string | undefined
     let thoughts = 0
@@ -382,6 +408,88 @@ export default Plugin.define({
       if (lastError === message) return
       lastError = message
       notify(message, "error")
+    }
+
+    /** Ejecuta Python sin bloquear la TUI; devuelve la salida recortada. */
+    function runPython(args: string[], timeoutMs = 10 * 60 * 1000): Promise<{ ok: boolean; output: string }> {
+      return new Promise((resolve) => {
+        let output = ""
+        let settled = false
+        const child = spawn(python, args, {
+          cwd: tmpdir(),
+          stdio: ["ignore", "pipe", "pipe"],
+          windowsHide: true,
+          env: { ...process.env, GLADOS_PORT: String(port) },
+        })
+        const timer = setTimeout(() => {
+          if (settled) return
+          settled = true
+          child.kill()
+          resolve({ ok: false, output: `${output.slice(-2000)}\n(timeout)` })
+        }, timeoutMs)
+        const collect = (chunk: unknown) => {
+          output += String(chunk)
+          if (output.length > 4000) output = output.slice(-4000)
+        }
+        child.stdout?.on("data", collect)
+        child.stderr?.on("data", collect)
+        child.on("error", (error) => {
+          if (settled) return
+          settled = true
+          clearTimeout(timer)
+          resolve({ ok: false, output: String(error) })
+        })
+        child.on("close", (code) => {
+          if (settled) return
+          settled = true
+          clearTimeout(timer)
+          resolve({ ok: code === 0, output: output.slice(-2000) })
+        })
+      })
+    }
+
+    async function checkRequirements(): Promise<Requirements> {
+      const result = await runPython(["-c", REQUIREMENTS_CHECK], 30_000)
+      if (!result.ok) {
+        return { package: false, models: false, missing: [], error: result.output.trim() }
+      }
+      const lastLine = result.output.trim().split(/\r?\n/).filter(Boolean).pop() ?? ""
+      try {
+        return JSON.parse(lastLine) as Requirements
+      } catch {
+        return { package: false, models: false, missing: [], error: "respuesta invalida de Python" }
+      }
+    }
+
+    async function ensureRequirements(): Promise<boolean> {
+      if (requirementsReady) return true
+      const current = await checkRequirements()
+      if (current.error) {
+        reportError(`No pude verificar los requerimientos de GLaDOS: ${current.error}`)
+        return false
+      }
+      if (!current.package) {
+        notify("Instalando el paquete de voz de GLaDOS (glados-voice-mcp)...", "info")
+        const installed = await runPython(["-m", "pip", "install", "glados-voice-mcp[cpu]"])
+        if (!installed.ok) {
+          reportError(`No pude instalar glados-voice-mcp: ${installed.output.trim()}`)
+          return false
+        }
+      }
+      if (!current.models) {
+        notify(
+          "Descargando modelos de voz de GLaDOS (~125 MB). Puede tardar varios minutos.",
+          "info",
+        )
+        const downloaded = await runPython(["-m", "glados_voice", "download-models"])
+        if (!downloaded.ok) {
+          reportError(`No pude descargar los modelos de voz: ${downloaded.output.trim()}`)
+          return false
+        }
+        notify("Modelos de voz de GLaDOS listos.", "success")
+      }
+      requirementsReady = true
+      return true
     }
 
     async function status(): Promise<{ ready: boolean; error?: string }> {
@@ -406,6 +514,7 @@ export default Plugin.define({
 
       if (!starting) {
         starting = (async () => {
+          if (autoInstall && !(await ensureRequirements())) return false
           try {
             const child = spawn(python, ["-m", "glados_voice.daemon"], {
               cwd: tmpdir(),

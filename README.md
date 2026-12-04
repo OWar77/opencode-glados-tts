@@ -89,6 +89,7 @@ The `package.json` is kept because OpenCode reads the entry points (`"."` and `"
 - Python package: `glados-voice-mcp[cpu]` (voice based on `nimaid/GLaDOS-TTS`), installable on Windows, macOS and Linux.
 - Models: ~125 MB, downloaded with `python -m glados_voice download-models` (on Windows they are stored in `%LOCALAPPDATA%\glados-voice\models`).
 - Python: `GLADOS_PYTHON` is used, or the PATH executable (`python` on Windows, `python3` on macOS/Linux). The plugin's `python` option also works.
+- Automatic setup: when the voice engine is first needed, the plugin checks the Python package and the model files. If anything is missing, it installs it automatically and shows a notice that the model download is about ~125 MB before starting it.
 - Plugin: this folder, discovered automatically from `~/.config/opencode/plugins/`. There is no need to edit `opencode.jsonc` or `cli.json`.
 
 After updating the plugin, `/reload` is run in OpenCode (or a new session is started) so the TUI loads the modified `tui.ts`.
@@ -100,11 +101,13 @@ Plugin options (in the plugin configuration, when a configuration with `options`
 - `announce` — `all` (default), `steps` (steps and thoughts) or `tools` (tools only).
 - `paceMs` — milliseconds between phrases (default `1400`).
 - `queueMax` — maximum phrases in the queue (default `3`).
+- `autoInstall` — install the Python package and download the voice models automatically (default `true`; set to `false` to do it manually).
 
 Environment variables:
 
 - `GLADOS_PORT` — daemon port (default `18765`).
 - `GLADOS_PYTHON` — path to the Python that has `glados-voice-mcp` installed.
+- `GLADOS_AUTO_INSTALL` — set to `0`, `false`, `no` or `off` to disable automatic installation/download.
 
 The daemon shuts down automatically after 10 minutes of inactivity and restarts automatically.
 

@@ -89,6 +89,7 @@ El `package.json` se conserva porque OpenCode lee desde ahí los puntos de entra
 - Paquete Python: `glados-voice-mcp[cpu]` (voz basada en `nimaid/GLaDOS-TTS`), instalable en Windows, macOS y Linux.
 - Modelos: ~125 MB, descargados con `python -m glados_voice download-models` (en Windows quedan en `%LOCALAPPDATA%\glados-voice\models`).
 - Python: se usa `GLADOS_PYTHON`, o el ejecutable del PATH (`python` en Windows, `python3` en macOS/Linux). También vale la opción `python` del plugin.
+- Instalación automática: cuando se necesita la voz por primera vez, el plugin verifica el paquete Python y los modelos. Si falta algo, lo instala automáticamente y avisa antes de iniciar la descarga de los modelos (~125 MB).
 - Plugin: esta carpeta, descubierta automáticamente desde `~/.config/opencode/plugins/`.
   No hace falta editar `opencode.jsonc` ni `cli.json`.
 
@@ -101,11 +102,13 @@ Opciones del plugin (en la configuración del plugin, si se usa configuración c
 - `announce` — `all` (por defecto), `steps` (pasos y pensamientos) o `tools` (solo herramientas).
 - `paceMs` — milisegundos entre frases (por defecto `1400`).
 - `queueMax` — frases máximas en cola (por defecto `3`).
+- `autoInstall` — instala el paquete Python y descarga los modelos de voz automáticamente (por defecto `true`; se puede poner en `false` para hacerlo manualmente).
 
 Variables de entorno:
 
 - `GLADOS_PORT` — puerto del demonio (por defecto `18765`).
 - `GLADOS_PYTHON` — ruta al Python que tiene instalado `glados-voice-mcp`.
+- `GLADOS_AUTO_INSTALL` — se puede poner en `0`, `false`, `no` u `off` para desactivar la instalación/descarga automática.
 
 El demonio se apaga solo tras 10 minutos de inactividad y se reinicia automáticamente.
 
