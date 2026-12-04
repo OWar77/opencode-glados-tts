@@ -1,0 +1,10 @@
+node_modules/
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.ogg
+*.flac
+*.wma
+*.tgz
+*.zip

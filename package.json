@@ -1,0 +1,33 @@
+{
+  "name": "opencode-glados-tts",
+  "version": "0.1.0",
+  "description": "Sarcastic GLaDOS-style TTS narration plugin for OpenCode V2",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OWar77/opencode-glados-tts.git"
+  },
+  "homepage": "https://github.com/OWar77/opencode-glados-tts#readme",
+  "bugs": {
+    "url": "https://github.com/OWar77/opencode-glados-tts/issues"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "tts",
+    "glados"
+  ],
+  "exports": {
+    ".": "./index.ts",
+    "./tui": "./tui.ts"
+  },
+  "files": [
+    "index.ts",
+    "tui.ts",
+    "README.md"
+  ],
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  }
+}
