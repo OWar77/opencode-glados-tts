@@ -1,6 +1,10 @@
 # GLaDOS TTS para OpenCode
 
+![GLaDOS TTS para OpenCode](opencode-glados-tts.jpg)
+
 > Plugin para OpenCode. Permite que GLaDOS tome el control de la consola y llene de optimismo al usuario con su voz.
+
+La imagen `social-preview.jpg` (1280×640) se usa como social preview del repositorio.
 
 Versión en inglés: `README.md`.
 

@@ -1,6 +1,10 @@
 # GLaDOS TTS for OpenCode
 
+![GLaDOS TTS for OpenCode](opencode-glados-tts.jpg)
+
 > Plugin for OpenCode. Allows GLaDOS to take over the console and fill the user with optimism using her voice.
+
+The `social-preview.jpg` image (1280×640) is used as the repository's social preview.
 
 Spanish version: `LEEME.md`.
 

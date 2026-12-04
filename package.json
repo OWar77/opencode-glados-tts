@@ -27,7 +27,9 @@
     "index.ts",
     "tui.ts",
     "README.md",
-    "LEEME.md"
+    "LEEME.md",
+    "opencode-glados-tts.jpg",
+    "social-preview.jpg"
   ],
   "dependencies": {
     "@opencode/plugin": "latest"
