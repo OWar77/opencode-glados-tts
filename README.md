@@ -2,6 +2,12 @@
 
 ![GLaDOS TTS for OpenCode](opencode-glados-tts.jpg)
 
+[![Version](https://img.shields.io/github/v/tag/OWar77/opencode-glados-tts?label=version&color=blue)](https://github.com/OWar77/opencode-glados-tts/tree/v0.1.0)
+[![License: AGPL-3.0](https://img.shields.io/github/license/OWar77/opencode-glados-tts)](https://github.com/OWar77/opencode-glados-tts/blob/main/LICENSE)
+![OpenCode v2](https://img.shields.io/badge/OpenCode-v2-7C3AED)
+![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
+[![Stars](https://img.shields.io/github/stars/OWar77/opencode-glados-tts?style=social)](https://github.com/OWar77/opencode-glados-tts/stargazers)
+
 > Plugin for OpenCode. Allows GLaDOS to take over the console and fill the user with optimism using her voice.
 
 The `social-preview.jpg` image (1280×640) is used as the repository's social preview.
